@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="calculator-card">
+        <h1>Simple Calculator</h1>
+        <form method="post" class="main-form">
+            <div class="inputs">
+                <label>
+                    First number
+                    <input type="text" name="num1" value="{{ num1 }}" required />
+                </label>
+                <label>
+                    Second number
+                    <input type="text" name="num2" value="{{ num2 }}" required />
+                </label>
+            </div>
+
+            <div class="operations">
+                <button type="submit" name="operation" value="add" class="{{ 'active' if op=='add' else '' }}">Add</button>
+                <button type="submit" name="operation" value="subtract" class="{{ 'active' if op=='subtract' else '' }}">Subtract</button>
+                <button type="submit" name="operation" value="multiply" class="{{ 'active' if op=='multiply' else '' }}">Multiply</button>
+                <button type="submit" name="operation" value="divide" class="{{ 'active' if op=='divide' else '' }}">Divide</button>
+            </div>
+        </form>
+
+        <div class="control-row">
+            <form method="post" style="display:inline;">
+                <input type="hidden" name="action" value="clear" />
+                <button type="submit" class="small">Clear History</button>
+            </form>
+        </div>
+
+        {% if result is not none %}
+            <div class="output">
+                <strong>Result:</strong>
+                <span>{{ num1 }} {{ history[0].symbol if history }} {{ num2 }} = {{ result }}</span>
+            </div>
+        {% endif %}
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if history %}
+            <div class="history">
+                <h2>Recent Calculations</h2>
+                <ul>
+                    {% for h in history %}
+                        <li>
+                            {{ h.num1 }} {{ h.symbol }} {{ h.num2 }} = {{ h.result }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        <div class="note">
+            Enter numbers and click an operation. Division by zero is handled. History keeps last 10. 
+        </div>
+    </div>
+</body>
+</html>
